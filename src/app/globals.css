@@ -123,6 +123,203 @@ body {
   background: rgba(255, 255, 255, 0.15);
 }
 
+/* =====================================================
+   AI cursor team — wireframe build on scroll
+===================================================== */
+
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fx-agent,
+.fx-ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.fx-agent svg,
+.fx-ghost svg {
+  display: block;
+  margin: -2px 0 0 -3px;
+  overflow: visible;
+}
+
+.fx-agent svg path {
+  fill: var(--c);
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px var(--c));
+}
+
+.fx-ghost svg path {
+  fill: var(--c);
+}
+
+.fx-ghost {
+  filter: blur(0.7px) drop-shadow(0 0 6px var(--c));
+}
+
+.fx-tag {
+  position: absolute;
+  left: 13px;
+  top: 16px;
+  display: flex;
+  white-space: nowrap;
+  border-radius: 3px;
+  overflow: hidden;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 9.5px;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), 0 0 12px -4px var(--c);
+}
+
+.fx-tag b {
+  background: var(--c);
+  color: #0b0909;
+  font-weight: 700;
+  padding: 3px 5px;
+}
+
+.fx-tag em {
+  font-style: normal;
+  background: rgba(14, 12, 12, 0.94);
+  color: #ebe7e2;
+  max-width: 0;
+  padding: 3px 0;
+  opacity: 0;
+  transition: max-width 0.3s ease, padding 0.3s ease, opacity 0.2s ease;
+}
+
+.fx-agent.is-working .fx-tag em {
+  max-width: 140px;
+  padding: 3px 6px;
+  opacity: 1;
+}
+
+.fx-spark {
+  position: absolute;
+  left: -13px;
+  top: -11px;
+  font-size: 10px;
+  color: var(--c);
+  text-shadow: 0 0 6px var(--c);
+  opacity: 0;
+}
+
+.fx-agent.is-working .fx-spark {
+  animation: fx-twinkle 0.9s ease-in-out infinite;
+}
+
+@keyframes fx-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.6) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(45deg); }
+}
+
+/* Wireframe slab drawn over a block while it builds */
+.fx-frame {
+  position: absolute;
+  inset: -6px;
+  z-index: 20;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.fx-frame.is-out {
+  opacity: 0;
+}
+
+.fx-slab {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 3px;
+  background: rgba(232, 226, 220, 0.18);
+  box-shadow: inset 0 0 40px rgba(255, 255, 255, 0.05);
+  animation: fx-slab-draw 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: background 0.7s ease, border-color 0.7s ease;
+}
+
+.fx-frame.is-building .fx-slab {
+  background: rgba(232, 226, 220, 0.04);
+  border-color: rgba(120, 170, 255, 0.75);
+}
+
+@keyframes fx-slab-draw {
+  from { clip-path: inset(0 100% 100% 0); }
+  to { clip-path: inset(-8px -8px -8px -8px); }
+}
+
+.fx-handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border: 1px solid #3b82f6;
+}
+
+.fx-chip {
+  position: absolute;
+  padding: 3px 5px;
+  border-radius: 2px;
+  background: #3b82f6;
+  color: #fff;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 9px;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  animation: fx-fade-in 0.25s ease both;
+}
+
+.fx-chip-label {
+  left: 0;
+  top: -18px;
+}
+
+.fx-chip-dims {
+  left: 50%;
+  bottom: -18px;
+  translate: -50% 0;
+}
+
+@keyframes fx-fade-in {
+  from { opacity: 0; }
+}
+
+/* Red typing caret for display headings */
+.fx-caret {
+  position: absolute;
+  z-index: 21;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 1px;
+  background: #ff2e1f;
+  box-shadow: 0 0 14px #ff2e1f, 0 0 4px #ff2e1f;
+  pointer-events: none;
+}
+
+.fx-caret.is-blink {
+  animation: fx-blink 0.36s steps(1) 2;
+}
+
+@keyframes fx-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-layer,
+  .fx-frame {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-ticker {
     animation: none;

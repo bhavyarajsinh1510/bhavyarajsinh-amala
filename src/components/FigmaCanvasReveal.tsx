@@ -1,20 +1,102 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useInView } from "framer-motion";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useInView } from "framer-motion";
+import {
+  FX_BUILD_EVENT,
+  onFxReady,
+  prefersReducedMotion,
+  type BuildDetail,
+} from "@/components/cursor-fx/agents";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+/*
+ * Each block is "built" by the AI cursor team when it scrolls into view:
+ *  1. a translucent wireframe slab is drawn over the block (blue frame tag + size tag)
+ *  2. cursors fly in and work inside it
+ *  3. the real content sharpens out of a blur; display headings type in behind a
+ *     red caret and big numbers count up
+ *  4. the wireframe fades away and the block is left exactly as authored
+ */
+
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const CONTENT_AT = 520; // ms after the slab starts
+const SLAB_OUT_AT = 1500;
+const DONE_AT = 2000;
+
+type Phase = "idle" | "slab" | "build" | "fade" | "done";
 
 interface FigmaCanvasRevealProps {
   children: ReactNode;
   className?: string;
   frameLabel?: string;
+  /** Fallback size label; the real size is measured when the block builds. */
   dims?: string;
   cursorName?: string;
   cursorAction?: string;
+  /** Kept for compatibility: cursor colours now come from the team roster. */
   cursorColor?: string;
   delay?: number;
+  /** When given, the block builds when this turns true instead of on scroll. */
   immediate?: boolean;
+}
+
+function typeHeadings(content: HTMLElement, host: HTMLElement) {
+  const heads = content.querySelectorAll<HTMLElement>(
+    "h1.font-display-impact, h2.font-display-impact, h3.font-display-impact"
+  );
+  const hostRect = host.getBoundingClientRect();
+  heads.forEach((head) => {
+    const letters = (head.textContent || "").replace(/\s+/g, "").length;
+    const steps = Math.max(6, Math.min(26, letters));
+    const duration = Math.max(520, Math.min(1050, letters * 48));
+    const timing: KeyframeAnimationOptions = {
+      duration,
+      easing: `steps(${steps}, end)`,
+    };
+
+    head.animate(
+      [
+        { clipPath: "inset(-20% 100% -20% -6%)" },
+        { clipPath: "inset(-20% -6% -20% -6%)" },
+      ],
+      { ...timing, fill: "backwards" }
+    );
+
+    const r = head.getBoundingClientRect();
+    const caret = document.createElement("span");
+    caret.className = "fx-caret";
+    caret.style.left = `${r.left - hostRect.left}px`;
+    caret.style.top = `${r.top - hostRect.top}px`;
+    caret.style.height = `${r.height}px`;
+    host.appendChild(caret);
+    caret.animate(
+      [{ transform: "translateX(0)" }, { transform: `translateX(${r.width}px)` }],
+      { ...timing, fill: "forwards" }
+    );
+    window.setTimeout(() => caret.classList.add("is-blink"), duration);
+    window.setTimeout(() => caret.remove(), duration + 750);
+  });
+}
+
+function countUpNumbers(content: HTMLElement) {
+  content.querySelectorAll<HTMLElement>(".font-display-impact").forEach((el) => {
+    const node = el.firstChild;
+    if (el.children.length || !node || node.nodeType !== Node.TEXT_NODE) return;
+    const raw = node.nodeValue || "";
+    const m = raw.trim().match(/^(\d{1,4})([+%]?)$/);
+    if (!m) return;
+    const target = parseInt(m[1], 10);
+    const pad = m[1].length;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / 950);
+      const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      node.nodeValue = p < 1 ? String(v).padStart(pad, "0") + m[2] : raw;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    node.nodeValue = "0".repeat(pad) + m[2];
+    requestAnimationFrame(tick);
+  });
 }
 
 export function FigmaCanvasReveal({
@@ -22,154 +104,97 @@ export function FigmaCanvasReveal({
   className = "",
   frameLabel = "Frame",
   dims = "540 × 148",
-  cursorName = "Ananya",
-  cursorAction = "laying out",
-  cursorColor = "#FACC15",
+  cursorName,
+  cursorAction,
   delay = 0,
-  immediate = false,
+  immediate,
 }: FigmaCanvasRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  // Trigger only when genuinely entering viewport so user always witnesses the build animation
-  const inView = useInView(ref, { once: true, amount: 0.22 });
-  const active = immediate || inView;
+  const contentRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.15 });
+  const [fxReady, setFxReady] = useState(false);
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [size, setSize] = useState(dims);
 
-  const [settled, setSettled] = useState(false);
+  useEffect(() => onFxReady(() => setFxReady(true)), []);
+
+  const active = fxReady && (immediate === undefined ? inView : immediate);
 
   useEffect(() => {
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (reduced) {
-      setSettled(true);
+    if (!active || phase !== "idle") return;
+    if (prefersReducedMotion()) {
+      setPhase("done");
       return;
     }
-    if (!active) return;
-    const t = window.setTimeout(() => setSettled(true), (delay + 1.25) * 1000);
-    return () => window.clearTimeout(t);
-  }, [active, delay]);
+    const timers: number[] = [];
+    const at = (ms: number, fn: () => void) =>
+      timers.push(window.setTimeout(fn, delay * 1000 + ms));
+
+    at(0, () => {
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      setSize(`${Math.round(r.width)} × ${Math.round(r.height)}`);
+      setPhase("slab");
+      const detail: BuildDetail = {
+        el,
+        name: cursorName,
+        action: cursorAction,
+        duration: DONE_AT - 150,
+      };
+      window.dispatchEvent(new CustomEvent(FX_BUILD_EVENT, { detail }));
+    });
+    at(CONTENT_AT, () => {
+      setPhase("build");
+      if (contentRef.current && ref.current) {
+        typeHeadings(contentRef.current, ref.current);
+        countUpNumbers(contentRef.current);
+      }
+    });
+    at(SLAB_OUT_AT, () => setPhase("fade"));
+    at(DONE_AT, () => setPhase("done"));
+
+    return () => timers.forEach((t) => window.clearTimeout(t));
+    // phase is only read to start once
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active]);
+
+  const hidden = phase === "idle" || phase === "slab";
+  const contentStyle: CSSProperties | undefined =
+    phase === "done"
+      ? undefined
+      : {
+          opacity: hidden ? 0 : 1,
+          filter: hidden ? "blur(12px)" : "blur(0px)",
+          transform: hidden ? "translateY(10px) scale(0.99)" : "none",
+          transition: `opacity 650ms ${EASE}, filter 800ms ${EASE}, transform 800ms ${EASE}`,
+          willChange: "opacity, filter, transform",
+        };
+
+  const showFrame = phase === "slab" || phase === "build" || phase === "fade";
 
   return (
     <div ref={ref} className={`relative ${className}`}>
-      {/* Real UI Content materializing from wireframe */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.985, y: 10 }}
-        animate={
-          active
-            ? { opacity: 1, scale: 1, y: 0 }
-            : { opacity: 0, scale: 0.985, y: 10 }
-        }
-        transition={{
-          duration: 0.55,
-          delay: delay + 0.42,
-          ease: EASE,
-        }}
-        className="will-change-transform"
-      >
+      <div ref={contentRef} style={contentStyle}>
         {children}
-      </motion.div>
+      </div>
 
-      {/* Figma Wireframe Construction Overlay (visible 0s -> 1.15s on scroll) */}
-      {!settled && (
-        <motion.div
+      {showFrame && (
+        <div
           aria-hidden="true"
-          initial={{ opacity: 0 }}
-          animate={
-            active ? { opacity: [0, 1, 1, 0] } : { opacity: 0 }
-          }
-          transition={{
-            duration: 1.15,
-            delay,
-            times: [0, 0.12, 0.72, 1],
-            ease: EASE,
-          }}
-          className="pointer-events-none absolute -inset-1.5 z-20 rounded-[6px] border border-[#3B82F6]/90 bg-[#121111]/75"
+          className={`fx-frame${phase === "build" ? " is-building" : ""}${
+            phase === "fade" ? " is-building is-out" : ""
+          }`}
         >
-          {/* Top-left Frame Pill */}
-          <span className="font-mono-meta absolute -top-5 left-0 rounded-[2px] bg-[#3B82F6] px-1.5 py-0.5 text-[9px] font-medium text-white shadow-sm">
-            {frameLabel}
-          </span>
-
-          {/* 4 Corner Selection Handles */}
-          <span className="absolute -left-1 -top-1 h-2 w-2 border border-[#3B82F6] bg-white" />
-          <span className="absolute -right-1 -top-1 h-2 w-2 border border-[#3B82F6] bg-white" />
-          <span className="absolute -bottom-1 -left-1 h-2 w-2 border border-[#3B82F6] bg-white" />
-          <span className="absolute -bottom-1 -right-1 h-2 w-2 border border-[#3B82F6] bg-white" />
-
-          {/* Wireframe Skeleton Hint Lines */}
-          <motion.div
-            initial={{ opacity: 0.85 }}
-            animate={active ? { opacity: [0.85, 0.5, 0] } : { opacity: 0.85 }}
-            transition={{ duration: 0.8, delay: delay + 0.25 }}
-            className="flex h-full flex-col justify-center gap-2 p-4"
-          >
-            <div className="h-2.5 w-1/3 rounded-[2px] bg-white/10" />
-            <div className="h-2 w-2/3 rounded-[2px] bg-white/[0.06]" />
-          </motion.div>
-
-          {/* Bottom Dimension Badge */}
-          <span className="font-mono-meta absolute -bottom-5 left-1/2 -translate-x-1/2 rounded-[2px] bg-[#3B82F6] px-1.5 py-0.5 text-[9px] text-white">
-            {dims}
-          </span>
-
-          {/* Sweeping Collaborator Cursor with 2-Step Ghost Trail */}
-          <motion.div
-            initial={{ x: "8%", y: "72%", opacity: 0 }}
-            animate={
-              active
-                ? {
-                    x: ["8%", "56%", "86%"],
-                    y: ["72%", "32%", "50%"],
-                    opacity: [0, 1, 1, 0],
-                  }
-                : { opacity: 0 }
-            }
-            transition={{
-              duration: 1.05,
-              delay,
-              times: [0, 0.15, 0.8, 1],
-              ease: EASE,
-            }}
-            className="absolute left-0 top-0 flex items-center gap-1"
-          >
-            {/* Ghost trail arrows */}
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 16 16"
-              fill="none"
-              className="-ml-5 -mt-2 opacity-30"
-            >
-              <path d="M2 2L14 7L8 9L6 14L2 2Z" fill={cursorColor} />
-            </svg>
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 16 16"
-              fill="none"
-              className="-ml-3 -mt-1 opacity-55"
-            >
-              <path d="M2 2L14 7L8 9L6 14L2 2Z" fill={cursorColor} />
-            </svg>
-
-            {/* Lead cursor */}
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-              <path
-                d="M2 2L14 7L8 9L6 14L2 2Z"
-                fill={cursorColor}
-                stroke="#080707"
-                strokeWidth="1.2"
-              />
-            </svg>
-
-            <span
-              className="font-mono-meta flex items-center gap-1 whitespace-nowrap rounded-[3px] px-1.5 py-0.5 text-[9px] font-semibold text-[#080707] shadow-md"
-              style={{ backgroundColor: cursorColor }}
-            >
-              <span>{cursorName}</span>
-              <span className="opacity-75">{cursorAction}</span>
-            </span>
-          </motion.div>
-        </motion.div>
+          <div className="fx-slab">
+            <span className="fx-handle" style={{ left: -4, top: -4 }} />
+            <span className="fx-handle" style={{ right: -4, top: -4 }} />
+            <span className="fx-handle" style={{ left: -4, bottom: -4 }} />
+            <span className="fx-handle" style={{ right: -4, bottom: -4 }} />
+          </div>
+          <span className="fx-chip fx-chip-label">{frameLabel}</span>
+          <span className="fx-chip fx-chip-dims">{size}</span>
+        </div>
       )}
     </div>
   );

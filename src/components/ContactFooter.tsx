@@ -1,42 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { SITE_CONFIG } from "@/data/portfolio";
 import { useLenisScroll } from "@/components/SmoothScroll";
 import { FigmaCanvasReveal } from "@/components/FigmaCanvasReveal";
-
-const PALETTE = [
-  "#FF2E1F",
-  "#FACC15",
-  "#38BDF8",
-  "#22C55E",
-  "#A855F7",
-  "#FB923C",
-  "#F43F5E",
-  "#60A5FA",
-];
-
-// Concentric rotating ring of 22 cursors matching end_08.png & end_12.png
-const RING_CURSORS = [
-  ...Array.from({ length: 14 }).map((_, i) => {
-    const angle = (i / 14) * Math.PI * 2;
-    return {
-      x: Math.cos(angle) * 86,
-      y: Math.sin(angle) * 86,
-      deg: (i / 14) * 360 + 135,
-      color: PALETTE[i % PALETTE.length],
-    };
-  }),
-  ...Array.from({ length: 8 }).map((_, i) => {
-    const angle = (i / 8) * Math.PI * 2 + 0.35;
-    return {
-      x: Math.cos(angle) * 48,
-      y: Math.sin(angle) * 48,
-      deg: (i / 8) * 360 + 155,
-      color: PALETTE[(i + 3) % PALETTE.length],
-    };
-  }),
-];
+import { SwarmCanvas } from "@/components/cursor-fx/SwarmCanvas";
 
 interface ContactFooterProps {
   copied: boolean;
@@ -135,33 +102,14 @@ export function ContactFooter({
             </FigmaCanvasReveal>
           </div>
 
-          {/* Right Column: Rotating 22-Cursor Concentric Ring matching end_08.png & end_12.png */}
+          {/* Right Column: the whole cursor team gathers into a rotating swarm */}
           <div className="flex flex-col items-center justify-center lg:col-span-5">
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 42, repeat: Infinity, ease: "linear" }}
-              className="relative flex h-64 w-64 items-center justify-center will-change-transform"
-              aria-hidden="true"
-            >
-              {RING_CURSORS.map((c, idx) => (
-                <div
-                  key={idx}
-                  className="absolute left-1/2 top-1/2"
-                  style={{
-                    transform: `translate(${c.x}px, ${c.y}px) translate(-50%, -50%) rotate(${c.deg}deg)`,
-                  }}
-                >
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                    <path
-                      d="M2 2L14 7L8 9L6 14L2 2Z"
-                      fill={c.color}
-                      stroke="#080707"
-                      strokeWidth="1"
-                    />
-                  </svg>
-                </div>
-              ))}
-            </motion.div>
+            <SwarmCanvas
+              mode="sphere"
+              count={46}
+              radius={112}
+              className="pointer-events-none h-[320px] w-full max-w-[420px]"
+            />
 
             <p className="font-mono-meta mt-4 text-center text-[10.5px] uppercase tracking-[0.2em] text-[#9C9691]">
               THE WHOLE TEAM IS ALREADY HERE
