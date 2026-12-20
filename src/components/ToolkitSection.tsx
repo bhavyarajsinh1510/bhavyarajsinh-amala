@@ -46,43 +46,46 @@ export function ToolkitSection() {
 
         {/* 3x2 Capability Grid */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {TOOLKIT_CARDS.map((card, idx) => (
-            <motion.div
-              key={card.index}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT}
-              transition={{
-                duration: 0.5,
-                delay: (idx % 3) * 0.06,
-                ease: EASE,
-              }}
-              className="flex flex-col justify-between rounded-[12px] border border-white/10 bg-[#110F0F] p-6 transition-colors duration-250 hover:border-[#FF2E1F]/40"
-            >
-              <div>
-                <div className="font-mono-meta mb-4 text-[11px] font-semibold text-[#FF2E1F]">
-                  /{card.index}
-                </div>
-                <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-[#F5F3F0]">
-                  {card.title}
-                </h3>
-                <p className="mt-2 text-[13.5px] leading-[1.6] text-[#9C9691]">
-                  {card.description}
-                </p>
-              </div>
+          {TOOLKIT_CARDS.map((card, idx) => {
+            const colors = ["#22C55E", "#FACC15", "#38BDF8", "#A855F7", "#FB923C", "#FF2E1F"];
+            const cursors = ["Rohan", "Ananya", "Priya", "Vikram", "Kabir", "Arjun"];
+            return (
+              <FigmaCanvasReveal
+                key={card.index}
+                frameLabel={`Skill ${card.index}`}
+                dims="412 × 184"
+                cursorName={cursors[idx % cursors.length]}
+                cursorAction="tweaking"
+                cursorColor={colors[idx % colors.length]}
+                delay={(idx % 3) * 0.08}
+              >
+                <div className="flex h-full flex-col justify-between rounded-[12px] border border-white/10 bg-[#110F0F] p-6 transition-colors duration-250 hover:border-[#FF2E1F]/40">
+                  <div>
+                    <div className="font-mono-meta mb-4 text-[11px] font-semibold text-[#FF2E1F]">
+                      /{card.index}
+                    </div>
+                    <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-[#F5F3F0]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 text-[13.5px] leading-[1.6] text-[#9C9691]">
+                      {card.description}
+                    </p>
+                  </div>
 
-              <div className="mt-6 flex flex-wrap gap-1.5">
-                {card.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-[4px] border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono-meta text-[10.5px] text-[#D4D0CA]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+                  <div className="mt-6 flex flex-wrap gap-1.5">
+                    {card.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-[4px] border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono-meta text-[10.5px] text-[#D4D0CA]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </FigmaCanvasReveal>
+            );
+          })}
         </div>
       </div>
 

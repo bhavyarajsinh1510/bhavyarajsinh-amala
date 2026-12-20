@@ -108,107 +108,119 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
 
       {/* Split-Stage: Iconic Condensed Rows Left + Live Screenshot Preview Right */}
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-        {/* Project Rows */}
+        {/* Project Rows — each row builds from a Figma wireframe on scroll */}
         <div className="divide-y divide-white/[0.08] border-y border-white/[0.08] lg:col-span-7">
-          {visible.map((project) => {
+          {visible.map((project, idx) => {
             const isActive = activeProject?.id === project.id;
+            const colors = ["#22C55E", "#FACC15", "#38BDF8", "#A855F7", "#FB923C", "#FF2E1F"];
+            const cursors = ["Rohan", "Ananya", "Priya", "Vikram", "Kabir", "Arjun"];
+            const actions = ["adding frame", "filling in", "styling", "laying out", "polishing", "shipping"];
             return (
-              <div
+              <FigmaCanvasReveal
                 key={project.id}
-                data-cursor="project"
-                onMouseEnter={() => setHoveredId(project.id)}
-                onFocus={() => setHoveredId(project.id)}
-                onClick={() => onSelectProject(project)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    onSelectProject(project);
-                  }
-                }}
-                className={`group cursor-pointer px-2 py-7 transition-colors duration-250 sm:px-4 ${
-                  isActive ? "bg-[#120E0E]" : "hover:bg-[#120E0E]/60"
-                }`}
+                frameLabel={`Project ${project.index}`}
+                dims="720 × 168"
+                cursorName={cursors[idx % cursors.length]}
+                cursorAction={actions[idx % actions.length]}
+                cursorColor={colors[idx % colors.length]}
+                delay={(idx % 2) * 0.08}
               >
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                  <div className="flex items-baseline gap-4">
-                    <span
-                      className={`font-mono-meta text-[12px] transition-colors ${
-                        isActive ? "text-[#FF2E1F]" : "text-[#66605C]"
-                      }`}
-                    >
-                      {project.index}
-                    </span>
-                    <h3 className="font-display-impact italic text-[clamp(2rem,3.8vw,3.1rem)] leading-none text-[#F5F3F0] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2">
-                      {project.name}
-                    </h3>
-                  </div>
-
-                  <span className="font-mono-meta text-[10.5px] uppercase tracking-[0.12em] text-[#9C9691]">
-                    {project.roleOrTag}
-                  </span>
-                </div>
-
-                <p className="mt-3 max-w-[60ch] text-[14px] leading-[1.6] text-[#9C9691]">
-                  {project.description}
-                </p>
-
-                {/* Mobile inline screenshot */}
-                <div className="mt-4 overflow-hidden rounded-[8px] border border-white/10 bg-[#110F0F] lg:hidden">
-                  <div className="relative aspect-[16/10] w-full">
-                    <Image
-                      src={project.imageSrc}
-                      alt={project.imageAlt}
-                      fill
-                      sizes="100vw"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.stackTags.map((tag) => (
+                <div
+                  data-cursor="project"
+                  onMouseEnter={() => setHoveredId(project.id)}
+                  onFocus={() => setHoveredId(project.id)}
+                  onClick={() => onSelectProject(project)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      onSelectProject(project);
+                    }
+                  }}
+                  className={`group cursor-pointer px-2 py-7 transition-colors duration-250 sm:px-4 ${
+                    isActive ? "bg-[#120E0E]" : "hover:bg-[#120E0E]/60"
+                  }`}
+                >
+                  <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                    <div className="flex items-baseline gap-4">
                       <span
-                        key={tag}
-                        className="rounded-[4px] border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono-meta text-[10px] text-[#B8B2AC]"
+                        className={`font-mono-meta text-[12px] transition-colors ${
+                          isActive ? "text-[#FF2E1F]" : "text-[#66605C]"
+                        }`}
                       >
-                        {tag}
+                        {project.index}
                       </span>
-                    ))}
+                      <h3 className="font-display-impact italic text-[clamp(2rem,3.8vw,3.1rem)] leading-none text-[#F5F3F0] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2">
+                        {project.name}
+                      </h3>
+                    </div>
+
+                    <span className="font-mono-meta text-[10.5px] uppercase tracking-[0.12em] text-[#9C9691]">
+                      {project.roleOrTag}
+                    </span>
                   </div>
 
-                  <div className="flex items-center gap-4 text-[12px] font-medium">
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="arrow-link text-[#FF2E1F] hover:text-white"
-                    >
-                      <span>Live</span>
-                      <span className="arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </a>
-                    {project.githubUrl && (
+                  <p className="mt-3 max-w-[60ch] text-[14px] leading-[1.6] text-[#9C9691]">
+                    {project.description}
+                  </p>
+
+                  {/* Mobile inline screenshot */}
+                  <div className="mt-4 overflow-hidden rounded-[8px] border border-white/10 bg-[#110F0F] lg:hidden">
+                    <div className="relative aspect-[16/10] w-full">
+                      <Image
+                        src={project.imageSrc}
+                        alt={project.imageAlt}
+                        fill
+                        sizes="100vw"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.stackTags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-[4px] border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono-meta text-[10px] text-[#B8B2AC]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center gap-4 text-[12px] font-medium">
                       <a
-                        href={project.githubUrl}
+                        href={project.liveUrl}
                         target="_blank"
                         rel="noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="arrow-link text-[#9C9691] hover:text-white"
+                        className="arrow-link text-[#FF2E1F] hover:text-white"
                       >
-                        <span>GitHub</span>
+                        <span>Live</span>
                         <span className="arrow" aria-hidden="true">
                           ↗
                         </span>
                       </a>
-                    )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="arrow-link text-[#9C9691] hover:text-white"
+                        >
+                          <span>GitHub</span>
+                          <span className="arrow" aria-hidden="true">
+                            ↗
+                          </span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
+              </FigmaCanvasReveal>
             );
           })}
         </div>

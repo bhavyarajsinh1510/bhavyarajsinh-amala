@@ -207,23 +207,43 @@ export function HeroSection({
           </FigmaCanvasReveal>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-[12px] border border-white/10 bg-[#121010]/90 p-4">
-              <div className="font-display-impact text-[34px] leading-none text-[#F5F3F0]">
-                0{PROJECTS.length}
+            <FigmaCanvasReveal
+              immediate={ready}
+              delay={0.22}
+              frameLabel="Card"
+              dims="186 × 96"
+              cursorName="Rohan"
+              cursorAction="sizing"
+              cursorColor="#22C55E"
+            >
+              <div className="rounded-[12px] border border-white/10 bg-[#121010]/90 p-4">
+                <div className="font-display-impact text-[34px] leading-none text-[#F5F3F0]">
+                  0{PROJECTS.length}
+                </div>
+                <div className="font-mono-meta mt-2 text-[10px] uppercase tracking-[0.1em] text-[#9C9691]">
+                  Live systems shipped
+                </div>
               </div>
-              <div className="font-mono-meta mt-2 text-[10px] uppercase tracking-[0.1em] text-[#9C9691]">
-                Live systems shipped
-              </div>
-            </div>
+            </FigmaCanvasReveal>
 
-            <div className="rounded-[12px] border border-white/10 bg-[#121010]/90 p-4">
-              <div className="font-display-impact text-[34px] leading-none text-[#FF2E1F]">
-                06
+            <FigmaCanvasReveal
+              immediate={ready}
+              delay={0.34}
+              frameLabel="Card"
+              dims="186 × 96"
+              cursorName="Priya"
+              cursorAction="aligning"
+              cursorColor="#38BDF8"
+            >
+              <div className="rounded-[12px] border border-white/10 bg-[#121010]/90 p-4">
+                <div className="font-display-impact text-[34px] leading-none text-[#FF2E1F]">
+                  06
+                </div>
+                <div className="font-mono-meta mt-2 text-[10px] uppercase tracking-[0.1em] text-[#9C9691]">
+                  Int&apos;l &amp; Nat&apos;l honors
+                </div>
               </div>
-              <div className="font-mono-meta mt-2 text-[10px] uppercase tracking-[0.1em] text-[#9C9691]">
-                Int&apos;l &amp; Nat&apos;l honors
-              </div>
-            </div>
+            </FigmaCanvasReveal>
           </div>
         </motion.div>
       </div>

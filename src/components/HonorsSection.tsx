@@ -59,34 +59,37 @@ export function HonorsSection() {
 
           {/* Right: Stacked Ledger of all 6 Real Honors */}
           <div className="divide-y divide-white/[0.08] border-y border-white/[0.08] lg:col-span-7">
-            {RECOGNITIONS.map((item, idx) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT}
-                transition={{
-                  duration: 0.45,
-                  delay: idx * 0.05,
-                  ease: EASE,
-                }}
-                className="group flex flex-col justify-between gap-2 px-2 py-5 transition-colors duration-250 hover:bg-[#131010] sm:flex-row sm:items-center sm:px-4"
-              >
-                <div>
-                  <h3 className="text-[17px] font-medium text-[#F5F3F0] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
-                    {item.title}
-                  </h3>
-                  <p className="font-mono-meta mt-1 text-[10.5px] uppercase tracking-[0.12em] text-[#7D7772]">
-                    <span className="text-[#FF2E1F]">{item.category}</span> ·{" "}
-                    {item.organization}
-                  </p>
-                </div>
+            {RECOGNITIONS.map((item, idx) => {
+              const colors = ["#22C55E", "#FACC15", "#38BDF8", "#A855F7", "#FB923C", "#FF2E1F"];
+              const cursors = ["Rohan", "Ananya", "Priya", "Vikram", "Kabir", "Arjun"];
+              return (
+                <FigmaCanvasReveal
+                  key={item.id}
+                  frameLabel={`Honor 0${idx + 1}`}
+                  dims="680 × 76"
+                  cursorName={cursors[idx % cursors.length]}
+                  cursorAction="reviewing"
+                  cursorColor={colors[idx % colors.length]}
+                  delay={idx * 0.06}
+                >
+                  <div className="group flex flex-col justify-between gap-2 px-2 py-5 transition-colors duration-250 hover:bg-[#131010] sm:flex-row sm:items-center sm:px-4">
+                    <div>
+                      <h3 className="text-[17px] font-medium text-[#F5F3F0] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
+                        {item.title}
+                      </h3>
+                      <p className="font-mono-meta mt-1 text-[10.5px] uppercase tracking-[0.12em] text-[#7D7772]">
+                        <span className="text-[#FF2E1F]">{item.category}</span>{" "}
+                        · {item.organization}
+                      </p>
+                    </div>
 
-                <span className="font-mono-meta text-[11px] text-[#66605C] transition-colors group-hover:text-[#F5F3F0]">
-                  0{idx + 1}
-                </span>
-              </motion.div>
-            ))}
+                    <span className="font-mono-meta text-[11px] text-[#66605C] transition-colors group-hover:text-[#F5F3F0]">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                </FigmaCanvasReveal>
+              );
+            })}
           </div>
         </div>
       </section>
