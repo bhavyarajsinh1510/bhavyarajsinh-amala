@@ -44,35 +44,35 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.24, ease: EASE }}
+            transition={{ duration: 0.22, ease: EASE }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/55"
+            className="absolute inset-0 bg-black/65"
           />
 
           <motion.aside
             initial={{ x: "100%" }}
             animate={{ x: "0%" }}
             exit={{ x: "100%" }}
-            transition={{ duration: 0.42, ease: EASE }}
-            className="relative z-10 flex h-full w-full max-w-[580px] flex-col overflow-y-auto border-l border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] will-change-transform"
+            transition={{ duration: 0.4, ease: EASE }}
+            className="relative z-10 flex h-full w-full max-w-[580px] flex-col overflow-y-auto border-l border-white/12 bg-[#0B0909] text-[#F5F3F0] will-change-transform"
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg)] px-6 py-4 sm:px-8">
-              <span className="font-mono-meta text-[12px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-                <span className="text-[var(--accent)]">{project.index}</span> /{" "}
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/[0.08] bg-[#0B0909] px-6 py-4 sm:px-8">
+              <span className="font-mono-meta text-[11.5px] uppercase tracking-[0.12em] text-[#9C9691]">
+                <span className="text-[#FF2E1F]">{project.index}</span> /{" "}
                 {project.category}
               </span>
 
               <button
                 type="button"
                 onClick={onClose}
-                className="font-mono-meta cursor-pointer rounded-[4px] border border-[var(--border)] px-2.5 py-1 text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)] transition-colors duration-200 hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+                className="font-mono-meta cursor-pointer rounded-full border border-white/15 px-3 py-1 text-[10.5px] uppercase tracking-[0.08em] text-[#9C9691] transition-colors hover:border-white/35 hover:text-white"
               >
                 Close [ESC]
               </button>
             </div>
 
             <div className="flex-1 px-6 py-8 sm:px-8">
-              <div className="overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface)]">
+              <div className="overflow-hidden rounded-[10px] border border-white/12 bg-[#121010]">
                 <div className="relative aspect-[16/10] w-full">
                   <Image
                     src={project.imageSrc}
@@ -85,76 +85,77 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               </div>
 
               <div className="mt-7 flex items-baseline justify-between gap-4">
-                <h2 className="font-editorial text-[2.5rem] leading-none text-[var(--ink)]">
+                <h2 className="font-display-impact italic text-[2.6rem] leading-none text-[#F5F3F0]">
                   {project.name}
                 </h2>
-                <span className="font-mono-meta text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+                <span className="font-mono-meta text-[11px] uppercase tracking-[0.08em] text-[#9C9691]">
                   {project.roleOrTag}
                 </span>
               </div>
 
-              <p className="mt-4 text-[15.5px] leading-[1.68] text-[var(--ink-muted)]">
+              <p className="mt-4 text-[15px] leading-[1.68] text-[#B8B2AC]">
                 {project.description}
               </p>
 
-              <div className="mt-7 border-t border-[var(--border)] pt-6">
-                <h3 className="font-mono-meta mb-2.5 text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+              <div className="mt-7 border-t border-white/[0.08] pt-6">
+                <h3 className="font-mono-meta mb-2.5 text-[11px] uppercase tracking-[0.12em] text-[#FF2E1F]">
                   Architecture
                 </h3>
-                <p className="text-[14.5px] leading-[1.65] text-[var(--ink-muted)]">
+                <p className="text-[14.5px] leading-[1.65] text-[#9C9691]">
                   {project.architectureNote}
                 </p>
               </div>
 
-              <div className="mt-7 border-t border-[var(--border)] pt-6">
-                <h3 className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+              <div className="mt-7 border-t border-white/[0.08] pt-6">
+                <h3 className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.12em] text-[#FF2E1F]">
                   Key Details
                 </h3>
                 <ul className="space-y-2.5">
                   {project.highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-[14.5px] leading-[1.55] text-[var(--ink)]"
+                      className="flex items-start gap-2.5 text-[14.5px] leading-[1.55] text-[#F5F3F0]"
                     >
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF2E1F]" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-7 border-t border-[var(--border)] pt-6">
-                <h3 className="font-mono-meta mb-2 text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+              <div className="mt-7 border-t border-white/[0.08] pt-6">
+                <h3 className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.12em] text-[#7D7772]">
                   Stack
                 </h3>
-                <p className="font-mono-meta text-[13px] text-[var(--ink)]">
-                  {project.stack}
-                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {project.stackTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-[4px] border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono-meta text-[11px] text-[#E5E1DC]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              <div className="mt-9 flex flex-wrap items-center gap-7 border-t border-[var(--border)] pt-6 text-[14px] font-medium">
+              <div className="mt-9 flex flex-wrap items-center gap-4 border-t border-white/[0.08] pt-6 text-[13px] font-medium">
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="editorial-link text-[var(--ink)]"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[#FF2E1F] px-5 text-white transition-colors hover:bg-[#FF4234]"
                 >
-                  <span>Open Live Site</span>
-                  <span className="arrow" aria-hidden="true">
-                    ↗
-                  </span>
+                  <span>Open Live Site ↗</span>
                 </a>
                 {project.githubUrl && (
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="editorial-link text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-[#121010] px-5 text-[#F5F3F0] transition-colors hover:border-white/35"
                   >
-                    <span>View Repository</span>
-                    <span className="arrow" aria-hidden="true">
-                      ↗
-                    </span>
+                    <span>View Repository ↗</span>
                   </a>
                 )}
               </div>

@@ -1,32 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0b0a09;
-  --surface: #141311;
-  --ink: #f3efe6;
-  --ink-muted: #9a958c;
-  --border: rgba(243, 239, 230, 0.1);
-  --border-strong: rgba(243, 239, 230, 0.22);
-  --accent: #c89b54;
-  --row-hover: rgba(243, 239, 230, 0.035);
+  --bg: #080707;
+  --surface: #110f0f;
+  --surface-elevated: #171414;
+  --ink: #f5f3f0;
+  --ink-muted: #9c9691;
+  --ink-dim: #66605c;
+  --red: #ff2e1f;
+  --red-deep: #8f120b;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
   color-scheme: dark;
 }
 
-html.light {
-  --bg: #f5f2eb;
-  --surface: #ebe7dd;
-  --ink: #141311;
-  --ink-muted: #5f5b53;
-  --border: rgba(20, 19, 17, 0.11);
-  --border-strong: rgba(20, 19, 17, 0.24);
-  --accent: #a67b38;
-  --row-hover: rgba(20, 19, 17, 0.035);
-  color-scheme: light;
-}
-
 @theme inline {
-  --font-serif: var(--font-serif), Georgia, serif;
-  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), Impact, sans-serif;
+  --font-script: var(--font-script), cursive;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
@@ -38,16 +29,20 @@ html {
 body {
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.font-editorial {
-  font-family: var(--font-serif), Georgia, serif;
+.font-display-impact {
+  font-family: var(--font-display), Impact, sans-serif;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.font-script-hand {
+  font-family: var(--font-script), cursive;
 }
 
 .font-mono-meta {
@@ -55,54 +50,57 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Understated editorial link with crisp arrow micro-shift */
-.editorial-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  transition: color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+/* Perspective 3D grid floor matching the recording hero */
+.perspective-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 46, 31, 0.14) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 46, 31, 0.14) 1px,
+      transparent 1px
+    );
+  background-size: 46px 46px;
+  transform: perspective(480px) rotateX(64deg);
+  transform-origin: center top;
 }
 
-.editorial-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1px;
-  background-color: var(--border-strong);
-  transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+/* Marquee animation */
+@keyframes ticker-slide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-.editorial-link:hover::after {
-  background-color: var(--accent);
-}
-
-.editorial-link .arrow {
-  display: inline-block;
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.editorial-link:hover .arrow {
-  transform: translate(2px, -2px);
-  color: var(--accent);
-}
-
-/* Project image hover zoom (GPU-only) */
-.project-frame img {
-  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-slide 28s linear infinite;
   will-change: transform;
 }
 
-.project-card:hover .project-frame img {
-  transform: scale(1.03);
+.ticker-wrap:hover .animate-ticker {
+  animation-play-state: paused;
+}
+
+/* Subtle arrow shift on links */
+.arrow-link .arrow {
+  display: inline-block;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrow-link:hover .arrow {
+  transform: translate(2px, -2px);
 }
 
 ::selection {
-  background-color: var(--accent);
-  color: var(--bg);
+  background-color: #ff2e1f;
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
@@ -110,14 +108,17 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: #080707;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
+  background: rgba(255, 255, 255, 0.15);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
   *,
   *::before,
   *::after {

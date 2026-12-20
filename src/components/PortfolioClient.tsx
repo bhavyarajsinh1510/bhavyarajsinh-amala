@@ -4,16 +4,19 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { SITE_CONFIG, type ProjectItem } from "@/data/portfolio";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { Preloader } from "@/components/Preloader";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
+import { AboutSection } from "@/components/AboutSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { HonorsSection } from "@/components/HonorsSection";
-import { AboutSection } from "@/components/AboutSection";
+import { ToolkitSection } from "@/components/ToolkitSection";
 import { ContactFooter } from "@/components/ContactFooter";
 import { ProjectDrawer } from "@/components/ProjectDrawer";
 import { CommandPalette } from "@/components/CommandPalette";
 
 export function PortfolioClient() {
+  const [ready, setReady] = useState(false);
   const [copied, setCopied] = useState(false);
   const [drawerProject, setDrawerProject] = useState<ProjectItem | null>(null);
   const [commandOpen, setCommandOpen] = useState(false);
@@ -48,14 +51,21 @@ export function PortfolioClient() {
   return (
     <MotionConfig reducedMotion="user">
       <SmoothScroll>
-        <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+        <Preloader onDone={() => setReady(true)} />
+
+        <div className="min-h-screen bg-[#080707] text-[#F5F3F0]">
           <Header onOpenCommand={() => setCommandOpen(true)} />
 
           <main>
-            <HeroSection copied={copied} onCopyEmail={handleCopyEmail} />
+            <HeroSection
+              ready={ready}
+              copied={copied}
+              onCopyEmail={handleCopyEmail}
+            />
+            <AboutSection />
             <ProjectsSection onSelectProject={setDrawerProject} />
             <HonorsSection />
-            <AboutSection />
+            <ToolkitSection />
           </main>
 
           <ContactFooter
@@ -87,7 +97,7 @@ export function PortfolioClient() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
                   transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="font-mono-meta rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-[11.5px] uppercase tracking-[0.08em] text-[var(--ink)]"
+                  className="font-mono-meta rounded-full border border-[#FF2E1F]/40 bg-[#121010] px-4 py-2 text-[11px] uppercase tracking-[0.08em] text-[#F5F3F0]"
                 >
                   Copied {SITE_CONFIG.email}
                 </motion.div>

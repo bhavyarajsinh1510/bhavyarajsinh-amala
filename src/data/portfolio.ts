@@ -13,7 +13,7 @@ export interface ProjectItem {
   description: string;
   architectureNote: string;
   highlights: string[];
-  stack: string;
+  stackTags: string[];
   liveUrl: string;
   githubUrl?: string;
   imageSrc: string;
@@ -27,14 +27,22 @@ export interface RecognitionItem {
   organization: string;
 }
 
+export interface ToolkitCard {
+  index: string;
+  title: string;
+  description: string;
+  tags: string[];
+}
+
 export const SITE_CONFIG = {
   brand: "Bhavyarajsinh",
+  firstName: "BHAVYARAJSINH",
+  lastName: "AMALA",
+  initials: "BA",
   fullName: "Bhavyarajsinh Amala",
-  eyebrow: "CO-FOUNDER, WORKIVO · BUILDER · WRITER",
-  // Replace with your preferred contact email address
+  badgeRole: "CO-FOUNDER · WORKIVO · AI BUILDER & WRITER",
   email: "bhavyarajamala92@gmail.com",
   githubUrl: "https://github.com/bhavyarajsinh1510",
-  // Add your LinkedIn and X/Twitter URLs when ready
   linkedinUrl: "",
   xUrl: "",
 };
@@ -43,7 +51,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "workivo",
     index: "01",
-    name: "Workivo",
+    name: "WORKIVO",
     roleOrTag: "Co-Founder · Venture",
     category: "Venture",
     description:
@@ -55,7 +63,7 @@ export const PROJECTS: ProjectItem[] = [
       "Verified partner onboarding with identity and skill checks",
       "Cooperative guaranteed pricing with zero surge fees",
     ],
-    stack: "Next.js · TypeScript · Tailwind CSS · Razorpay",
+    stackTags: ["Next.js", "TypeScript", "Tailwind CSS", "Razorpay"],
     liveUrl: "https://workivo.in",
     imageSrc: "/projects/workivo.png",
     imageAlt: "Workivo cooperative home-services marketplace interface",
@@ -63,7 +71,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "flomera",
     index: "02",
-    name: "Flomera",
+    name: "FLOMERA",
     roleOrTag: "Real-Time Voice AI",
     category: "AI & Systems",
     description:
@@ -75,7 +83,7 @@ export const PROJECTS: ProjectItem[] = [
       "Mutual consent gate before translation activates",
       "Zero call recording or audio storage",
     ],
-    stack: "Next.js · TypeScript · Real-Time Audio · Android APK",
+    stackTags: ["Next.js", "TypeScript", "Real-Time Audio", "Android APK"],
     liveUrl: "https://polyglot-one-mauve.vercel.app/",
     imageSrc: "/projects/flomera.png",
     imageAlt: "Flomera live two-way multilingual voice calling interface",
@@ -83,7 +91,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "evalipie",
     index: "03",
-    name: "Evalipie",
+    name: "EVALIPIE",
     roleOrTag: "Voice-First Skill Verification",
     category: "AI & Systems",
     description:
@@ -95,7 +103,7 @@ export const PROJECTS: ProjectItem[] = [
       "30-second liveness-checked video graded on a 5-point safety rubric",
       "Fair Wage Shield alerting workers to underpaid job offers",
     ],
-    stack: "Next.js · TypeScript · Gemini 2.5 Flash · Leaflet · HMAC-SHA256",
+    stackTags: ["Next.js", "TypeScript", "Gemini 2.5 Flash", "Leaflet", "HMAC"],
     liveUrl: "https://www.evalipie.in/",
     githubUrl: "https://github.com/bhavyarajsinh1510/evalipie-hack-1-",
     imageSrc: "/projects/evalipie.png",
@@ -104,7 +112,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "path",
     index: "04",
-    name: "Path",
+    name: "PATH",
     roleOrTag: "Journey Continuity Engine",
     category: "Civic & Infrastructure",
     description:
@@ -116,7 +124,7 @@ export const PROJECTS: ProjectItem[] = [
       "0% hard-barrier tolerance across audited Bengaluru & Mumbai corridors",
       "Tarjan bottleneck analysis and 7-factor intervention scoring",
     ],
-    stack: "Next.js · TypeScript · AWS Bedrock · DynamoDB · MapLibre GL",
+    stackTags: ["Next.js", "TypeScript", "AWS Bedrock", "DynamoDB", "MapLibre"],
     liveUrl: "https://path-omega-sand.vercel.app/",
     githubUrl: "https://github.com/bhavyarajsinh1510/Path",
     imageSrc: "/projects/path.png",
@@ -125,7 +133,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "gridguard",
     index: "05",
-    name: "GridGuard",
+    name: "GRIDGUARD",
     roleOrTag: "Industrial Microgrid OS",
     category: "Civic & Infrastructure",
     description:
@@ -137,7 +145,7 @@ export const PROJECTS: ProjectItem[] = [
       "Priority-aware load shedding for critical factory lines",
       "Built for Indian precision manufacturing MSMEs",
     ],
-    stack: "React · TypeScript · Edge Telemetry · Load Control",
+    stackTags: ["React", "TypeScript", "Edge Telemetry", "Load Control"],
     liveUrl: "https://gridguard-one.vercel.app/",
     imageSrc: "/projects/gridguard.png",
     imageAlt: "GridGuard industrial microgrid intelligence interface",
@@ -145,7 +153,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "civora",
     index: "06",
-    name: "Civora",
+    name: "CIVORA",
     roleOrTag: "Documentation Repair & MCP",
     category: "AI & Systems",
     description:
@@ -157,7 +165,7 @@ export const PROJECTS: ProjectItem[] = [
       "Isolated sandbox proof engine testing fixes from a clean environment",
       "Zero-trust MCP 2.3 server blocking unverified commands",
     ],
-    stack: "Python · FastAPI · MCP 2.3 · React · PostgreSQL · Redis",
+    stackTags: ["Python", "FastAPI", "MCP 2.3", "React", "PostgreSQL", "Redis"],
     liveUrl: "https://civora-ai-six.vercel.app/",
     githubUrl: "https://github.com/bhavyarajsinh1510/CIVORA",
     imageSrc: "/projects/civora.png",
@@ -204,13 +212,60 @@ export const RECOGNITIONS: RecognitionItem[] = [
   },
 ];
 
-export const DOMAIN_TICKER = [
-  "FULL-STACK ENGINEERING",
-  "AI SYSTEMS",
-  "CIVIC TECH",
-  "CREATIVE WRITING",
-  "PUBLIC SPEAKING",
-  "NEXT.JS & TYPESCRIPT",
-  "PYTHON & FASTAPI",
-  "MCP AGENTS",
+export const TOOLKIT_CARDS: ToolkitCard[] = [
+  {
+    index: "01",
+    title: "Frontend Systems",
+    description:
+      "Design-system driven React & Next.js interfaces tuned for clarity and speed.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    index: "02",
+    title: "Backend & APIs",
+    description:
+      "Reliable services, relational data models, and low-latency endpoints.",
+    tags: ["Python", "FastAPI", "PostgreSQL", "Redis"],
+  },
+  {
+    index: "03",
+    title: "Applied AI & Agents",
+    description:
+      "Multimodal pipelines, voice verification, and zero-trust MCP workflows.",
+    tags: ["Gemini 2.5", "AWS Bedrock", "MCP 2.3"],
+  },
+  {
+    index: "04",
+    title: "Civic & Geo Systems",
+    description:
+      "Accessible pedestrian graphs, street audits, and spatial intelligence.",
+    tags: ["MapLibre GL", "Leaflet", "DynamoDB"],
+  },
+  {
+    index: "05",
+    title: "Trust & Commerce",
+    description:
+      "Cooperative marketplace flows, cryptographic QR seals, and digital payments.",
+    tags: ["Razorpay", "HMAC-SHA256", "RBAC"],
+  },
+  {
+    index: "06",
+    title: "Writing & Diplomacy",
+    description:
+      "International essay craft, keynote speeches, and clear technical narrative.",
+    tags: ["Essays", "Keynote Speaking", "Diplomacy"],
+  },
+];
+
+export const TICKER_ITEMS = [
+  "TYPESCRIPT",
+  "NEXT.JS",
+  "PYTHON",
+  "FASTAPI",
+  "POSTGRESQL",
+  "REDIS",
+  "GEMINI 2.5",
+  "AWS BEDROCK",
+  "MCP 2.3",
+  "MAPLIBRE GL",
 ];

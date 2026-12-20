@@ -36,37 +36,44 @@ export function CommandPalette({
   const items = useMemo<CommandItem[]>(() => {
     const sections: CommandItem[] = [
       {
-        id: "sec-top",
+        id: "sec-home",
         group: "Sections",
-        title: "Top / Introduction",
-        meta: "#top",
-        run: () => scrollTo("top"),
+        title: "Home",
+        meta: "#home",
+        run: () => scrollTo("home"),
+      },
+      {
+        id: "sec-about",
+        group: "Sections",
+        title: "About & Philosophy",
+        meta: "#about",
+        run: () => scrollTo("about"),
       },
       {
         id: "sec-work",
         group: "Sections",
-        title: "Selected Work",
+        title: "Things I've Shipped",
         meta: "#work",
         run: () => scrollTo("work"),
       },
       {
         id: "sec-honors",
         group: "Sections",
-        title: "Honors & Diplomacy",
+        title: "Honors & Track Record",
         meta: "#honors",
         run: () => scrollTo("honors"),
       },
       {
-        id: "sec-about",
+        id: "sec-toolkit",
         group: "Sections",
-        title: "About / Perspective",
-        meta: "#about",
-        run: () => scrollTo("about"),
+        title: "The Toolkit",
+        meta: "#toolkit",
+        run: () => scrollTo("toolkit"),
       },
       {
         id: "sec-contact",
         group: "Sections",
-        title: "Correspondence",
+        title: "Contact",
         meta: "#contact",
         run: () => scrollTo("contact"),
       },
@@ -90,18 +97,6 @@ export function CommandPalette({
         title: "Copy Email Address",
         meta: SITE_CONFIG.email,
         run: () => onCopyEmail(),
-      },
-      {
-        id: "act-theme",
-        group: "Actions",
-        title: "Toggle Light / Dark Mode",
-        meta: "Theme",
-        run: () => {
-          const isLight = document.documentElement.classList.toggle("light");
-          try {
-            localStorage.setItem("bhavya-theme", isLight ? "light" : "dark");
-          } catch {}
-        },
       },
       {
         id: "act-github",
@@ -185,34 +180,34 @@ export function CommandPalette({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: EASE }}
+            transition={{ duration: 0.18, ease: EASE }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/55"
+            className="absolute inset-0 bg-black/65"
           />
 
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.24, ease: EASE }}
-            className="relative z-10 w-full max-w-[540px] overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--bg)] text-[var(--ink)]"
+            transition={{ duration: 0.22, ease: EASE }}
+            className="relative z-10 w-full max-w-[540px] overflow-hidden rounded-[12px] border border-white/15 bg-[#0F0D0D] text-[#F5F3F0] shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
+            <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3">
               <input
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type a section, project, or command..."
-                className="w-full bg-transparent text-[14px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                placeholder="Jump to a section, project, or action..."
+                className="w-full bg-transparent text-[14px] text-[#F5F3F0] placeholder:text-[#66605C] focus:outline-none"
               />
-              <span className="font-mono-meta ml-3 text-[11px] uppercase text-[var(--ink-muted)]">
+              <span className="font-mono-meta ml-3 text-[11px] uppercase text-[#66605C]">
                 ESC
               </span>
             </div>
 
             <div className="max-h-[340px] overflow-y-auto p-1.5">
               {filtered.length === 0 ? (
-                <div className="font-mono-meta py-8 text-center text-[12px] text-[var(--ink-muted)]">
+                <div className="font-mono-meta py-8 text-center text-[12px] text-[#66605C]">
                   No matches for &ldquo;{query}&rdquo;
                 </div>
               ) : (
@@ -223,7 +218,7 @@ export function CommandPalette({
                   return (
                     <div key={item.id}>
                       {showGroup && (
-                        <div className="font-mono-meta px-2.5 pb-1 pt-2.5 text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                        <div className="font-mono-meta px-2.5 pb-1 pt-2.5 text-[10px] uppercase tracking-[0.14em] text-[#FF2E1F]">
                           {item.group}
                         </div>
                       )}
@@ -234,10 +229,10 @@ export function CommandPalette({
                           item.run();
                           onClose();
                         }}
-                        className={`flex w-full cursor-pointer items-center justify-between rounded-[3px] px-3 py-2 text-left transition-colors duration-150 ${
+                        className={`flex w-full cursor-pointer items-center justify-between rounded-[8px] px-3 py-2 text-left transition-colors duration-150 ${
                           selected
-                            ? "bg-[var(--ink)] text-[var(--bg)]"
-                            : "text-[var(--ink)] hover:bg-[var(--surface)]"
+                            ? "bg-[#FF2E1F] text-white"
+                            : "text-[#F5F3F0] hover:bg-white/[0.05]"
                         }`}
                       >
                         <span className="text-[13.5px] font-medium">
@@ -245,9 +240,7 @@ export function CommandPalette({
                         </span>
                         <span
                           className={`font-mono-meta text-[11px] ${
-                            selected
-                              ? "text-[var(--bg)]/70"
-                              : "text-[var(--ink-muted)]"
+                            selected ? "text-white/80" : "text-[#9C9691]"
                           }`}
                         >
                           {item.meta}

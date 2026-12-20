@@ -1,37 +1,44 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Instrument_Serif,
+  Anton,
+  Caveat,
   Plus_Jakarta_Sans,
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
+const anton = Anton({
   subsets: ["latin"],
   weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-script",
   display: "swap",
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Bhavyarajsinh — Co-Founder of Workivo, Builder, Writer & Speaker",
+  title: "Bhavyarajsinh — Co-Founder of Workivo · AI Builder · Writer & Speaker",
   description:
-    "Portfolio of Bhavyarajsinh Amala — Co-Founder of Workivo, software builder across AI systems and civic infrastructure, international award-winning writer, and speaker.",
+    "Portfolio of Bhavyarajsinh Amala — Co-Founder of Workivo, full-stack & AI builder, international award-winning writer, and speaker.",
   keywords: [
     "Bhavyarajsinh",
     "Bhavyarajsinh Amala",
@@ -43,9 +50,9 @@ export const metadata: Metadata = {
     "CIVORA",
   ],
   openGraph: {
-    title: "Bhavyarajsinh — Co-Founder of Workivo, Builder & Writer",
+    title: "Bhavyarajsinh — Co-Founder of Workivo · Builder · Writer & Speaker",
     description:
-      "Co-Founder of Workivo. Building AI systems and civic infrastructure alongside international writing and diplomatic speaking.",
+      "Co-Founder of Workivo. Shipping AI systems and civic infrastructure alongside international writing and diplomatic speaking.",
     type: "website",
     images: [
       {
@@ -58,32 +65,18 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bhavyarajsinh — Co-Founder of Workivo, Builder & Writer",
+    title: "Bhavyarajsinh — Co-Founder of Workivo · Builder · Writer & Speaker",
     description:
-      "Co-Founder of Workivo. Building AI systems and civic infrastructure alongside international writing and diplomatic speaking.",
+      "Co-Founder of Workivo. Shipping AI systems and civic infrastructure alongside international writing and diplomatic speaking.",
     images: ["/images/bhavyarajsinh-portrait.jpg"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0B0A09" },
-    { media: "(prefers-color-scheme: light)", color: "#F5F2EB" },
-  ],
+  themeColor: "#080707",
   width: "device-width",
   initialScale: 1,
 };
-
-const themeInitScript = `
-(function(){
-  try {
-    var stored = localStorage.getItem('bhavya-theme');
-    if (stored === 'light') {
-      document.documentElement.classList.add('light');
-    }
-  } catch (e) {}
-})();
-`;
 
 export default function RootLayout({
   children,
@@ -93,13 +86,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${instrumentSerif.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${anton.variable} ${caveat.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen bg-[#080707] text-[#F5F3F0] antialiased">
+        {children}
+      </body>
     </html>
   );
 }
