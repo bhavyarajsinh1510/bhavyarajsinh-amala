@@ -102,16 +102,16 @@ export function ScrollCursorOrchestrator() {
 
   return (
     <>
-      {/* Scroll-driven Multiplayer Collaborator Cursors (glide smoothly as user scrolls) */}
+      {/* Scroll-driven Multiplayer Collaborator Arrows (glide cleanly along canvas edges without blocking copy) */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-30 hidden overflow-hidden lg:block"
       >
         <motion.div
           style={{ x: c1X, y: c1Y }}
-          className="fixed left-0 top-0 flex items-center gap-1 opacity-85 will-change-transform"
+          className="fixed left-0 top-0 opacity-80 will-change-transform"
         >
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
             <path
               d="M2 2L14 7L8 9L6 14L2 2Z"
               fill="#22C55E"
@@ -119,16 +119,13 @@ export function ScrollCursorOrchestrator() {
               strokeWidth="1"
             />
           </svg>
-          <span className="font-mono-meta rounded-[3px] bg-[#22C55E] px-1.5 py-0.5 text-[9px] font-semibold text-[#080707]">
-            Rohan · inspecting
-          </span>
         </motion.div>
 
         <motion.div
           style={{ x: c2X, y: c2Y }}
-          className="fixed left-0 top-0 flex items-center gap-1 opacity-85 will-change-transform"
+          className="fixed left-0 top-0 opacity-80 will-change-transform"
         >
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
             <path
               d="M2 2L14 7L8 9L6 14L2 2Z"
               fill="#A855F7"
@@ -136,16 +133,13 @@ export function ScrollCursorOrchestrator() {
               strokeWidth="1"
             />
           </svg>
-          <span className="font-mono-meta rounded-[3px] bg-[#A855F7] px-1.5 py-0.5 text-[9px] font-medium text-white">
-            Vikram · scrolling
-          </span>
         </motion.div>
 
         <motion.div
           style={{ x: c3X, y: c3Y }}
-          className="fixed left-0 top-0 flex items-center gap-1 opacity-80 will-change-transform"
+          className="fixed left-0 top-0 opacity-75 will-change-transform"
         >
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
             <path
               d="M2 2L14 7L8 9L6 14L2 2Z"
               fill="#38BDF8"
@@ -153,9 +147,6 @@ export function ScrollCursorOrchestrator() {
               strokeWidth="1"
             />
           </svg>
-          <span className="font-mono-meta rounded-[3px] bg-[#38BDF8] px-1.5 py-0.5 text-[9px] font-semibold text-[#080707]">
-            Priya · reviewing
-          </span>
         </motion.div>
       </div>
 
