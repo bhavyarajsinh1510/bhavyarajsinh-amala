@@ -8,6 +8,7 @@ import {
   type ProjectCategory,
   type ProjectItem,
 } from "@/data/portfolio";
+import { FigmaCanvasReveal } from "@/components/FigmaCanvasReveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VIEWPORT = { once: true, amount: 0.1 } as const;
@@ -49,13 +50,21 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
       >
         <div>
-          <p className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.18em] text-[#FF2E1F]">
-            02 — SELECTED WORK
-          </p>
-          <h2 className="font-display-impact italic text-[clamp(2.8rem,6.4vw,5.4rem)] leading-[0.88] text-[#F5F3F0]">
-            THINGS I&apos;VE{" "}
-            <span className="block text-[#FF2E1F]">SHIPPED.</span>
-          </h2>
+          <FigmaCanvasReveal
+            frameLabel="02 · Work"
+            dims="460 × 152"
+            cursorName="Ananya"
+            cursorAction="filling in"
+            cursorColor="#FACC15"
+          >
+            <p className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.18em] text-[#FF2E1F]">
+              02 — SELECTED WORK
+            </p>
+            <h2 className="font-display-impact italic text-[clamp(2.8rem,6.4vw,5.4rem)] leading-[0.88] text-[#F5F3F0]">
+              THINGS I&apos;VE{" "}
+              <span className="block text-[#FF2E1F]">SHIPPED.</span>
+            </h2>
+          </FigmaCanvasReveal>
         </div>
 
         <div className="flex flex-col items-start gap-4 lg:items-end">
@@ -106,6 +115,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             return (
               <div
                 key={project.id}
+                data-cursor="project"
                 onMouseEnter={() => setHoveredId(project.id)}
                 onFocus={() => setHoveredId(project.id)}
                 onClick={() => onSelectProject(project)}
@@ -207,6 +217,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         {activeProject && (
           <div className="hidden lg:sticky lg:top-24 lg:col-span-5 lg:block">
             <div
+              data-cursor="project"
               onClick={() => onSelectProject(activeProject)}
               className="cursor-pointer overflow-hidden rounded-[12px] border border-white/12 bg-[#110F0F] shadow-[0_24px_70px_rgba(0,0,0,0.65)]"
             >

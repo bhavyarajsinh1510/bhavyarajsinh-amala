@@ -35,6 +35,14 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none !important;
+  }
+}
+
 .font-display-impact {
   font-family: var(--font-display), Impact, sans-serif;
   letter-spacing: -0.015em;

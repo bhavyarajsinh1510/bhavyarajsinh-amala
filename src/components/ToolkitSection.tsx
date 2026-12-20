@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { TICKER_ITEMS, TOOLKIT_CARDS } from "@/data/portfolio";
+import { FigmaCanvasReveal } from "@/components/FigmaCanvasReveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VIEWPORT = { once: true, amount: 0.12 } as const;
@@ -21,12 +22,20 @@ export function ToolkitSection() {
           className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
         >
           <div>
-            <p className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.18em] text-[#FF2E1F]">
-              04 — CAPABILITIES
-            </p>
-            <h2 className="font-display-impact italic text-[clamp(2.8rem,6.4vw,5.4rem)] leading-[0.88] text-[#F5F3F0]">
-              THE <span className="block text-[#FF2E1F]">TOOLKIT.</span>
-            </h2>
+            <FigmaCanvasReveal
+              frameLabel="04 · Toolkit"
+              dims="420 × 140"
+              cursorName="Priya"
+              cursorAction="styling"
+              cursorColor="#38BDF8"
+            >
+              <p className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.18em] text-[#FF2E1F]">
+                04 — CAPABILITIES
+              </p>
+              <h2 className="font-display-impact italic text-[clamp(2.8rem,6.4vw,5.4rem)] leading-[0.88] text-[#F5F3F0]">
+                THE <span className="block text-[#FF2E1F]">TOOLKIT.</span>
+              </h2>
+            </FigmaCanvasReveal>
           </div>
 
           <p className="max-w-[38ch] text-[14px] leading-[1.6] text-[#9C9691] lg:text-right">

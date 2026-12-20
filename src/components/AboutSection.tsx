@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { SITE_CONFIG } from "@/data/portfolio";
+import { FigmaCanvasReveal } from "@/components/FigmaCanvasReveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VIEWPORT = { once: true, amount: 0.15 } as const;
@@ -21,13 +22,21 @@ export function AboutSection() {
       >
         {/* Left: Label + Condensed Heading + Key Metadata */}
         <div className="lg:col-span-4">
-          <p className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.18em] text-[#FF2E1F]">
-            01 — ABOUT
-          </p>
-          <h2 className="font-display-impact text-[38px] leading-[0.95] text-[#F5F3F0] sm:text-[44px]">
-            Background &amp;
-            <span className="block text-[#9C9691]">Philosophy</span>
-          </h2>
+          <FigmaCanvasReveal
+            frameLabel="01 · About"
+            dims="380 × 124"
+            cursorName="Rohan"
+            cursorAction="wireframing"
+            cursorColor="#22C55E"
+          >
+            <p className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.18em] text-[#FF2E1F]">
+              01 — ABOUT
+            </p>
+            <h2 className="font-display-impact text-[38px] leading-[0.95] text-[#F5F3F0] sm:text-[44px]">
+              Background &amp;
+              <span className="block text-[#9C9691]">Philosophy</span>
+            </h2>
+          </FigmaCanvasReveal>
 
           <div className="mt-8 divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {[

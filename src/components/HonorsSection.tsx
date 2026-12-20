@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { RECOGNITIONS } from "@/data/portfolio";
+import { FigmaCanvasReveal } from "@/components/FigmaCanvasReveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VIEWPORT = { once: true, amount: 0.12 } as const;
@@ -23,13 +24,21 @@ export function HonorsSection() {
             transition={{ duration: 0.6, ease: EASE }}
             className="lg:col-span-5"
           >
-            <p className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.18em] text-[#FF2E1F]">
-              03 — TRACK RECORD
-            </p>
-            <h2 className="font-display-impact italic text-[clamp(2.8rem,5.8vw,4.8rem)] leading-[0.88] text-[#F5F3F0]">
-              HIGH IMPACT.
-              <span className="block text-[#FF2E1F]">GLOBAL REACH.</span>
-            </h2>
+            <FigmaCanvasReveal
+              frameLabel="03 · Honors"
+              dims="440 × 150"
+              cursorName="Vikram"
+              cursorAction="polishing"
+              cursorColor="#A855F7"
+            >
+              <p className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.18em] text-[#FF2E1F]">
+                03 — TRACK RECORD
+              </p>
+              <h2 className="font-display-impact italic text-[clamp(2.8rem,5.8vw,4.8rem)] leading-[0.88] text-[#F5F3F0]">
+                HIGH IMPACT.
+                <span className="block text-[#FF2E1F]">GLOBAL REACH.</span>
+              </h2>
+            </FigmaCanvasReveal>
 
             <div className="mt-8 rounded-[12px] border border-white/10 bg-[#121010] p-6">
               <div className="flex items-baseline gap-2">
@@ -92,11 +101,19 @@ export function HonorsSection() {
             transition={{ duration: 0.6, ease: EASE }}
             className="lg:col-span-7"
           >
-            <h2 className="font-display-impact italic text-[clamp(3.2rem,7.2vw,6.2rem)] leading-[0.88] text-[#F5F3F0]">
-              LESS TALK.
-              <span className="block text-[#FF2E1F]">MORE</span>
-              <span className="block text-[#FF2E1F]">DEPLOYS.</span>
-            </h2>
+            <FigmaCanvasReveal
+              frameLabel="Manifesto"
+              dims="520 × 210"
+              cursorName="Rohan"
+              cursorAction="adding frame"
+              cursorColor="#22C55E"
+            >
+              <h2 className="font-display-impact italic text-[clamp(3.2rem,7.2vw,6.2rem)] leading-[0.88] text-[#F5F3F0]">
+                LESS TALK.
+                <span className="block text-[#FF2E1F]">MORE</span>
+                <span className="block text-[#FF2E1F]">DEPLOYS.</span>
+              </h2>
+            </FigmaCanvasReveal>
           </motion.div>
 
           <motion.div

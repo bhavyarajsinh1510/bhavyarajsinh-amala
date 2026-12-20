@@ -5,6 +5,7 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { SITE_CONFIG, type ProjectItem } from "@/data/portfolio";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Preloader } from "@/components/Preloader";
+import { ScrollCursorOrchestrator } from "@/components/ScrollCursorOrchestrator";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
@@ -52,6 +53,7 @@ export function PortfolioClient() {
     <MotionConfig reducedMotion="user">
       <SmoothScroll>
         <Preloader onDone={() => setReady(true)} />
+        <ScrollCursorOrchestrator />
 
         <div className="min-h-screen bg-[#080707] text-[#F5F3F0]">
           <Header onOpenCommand={() => setCommandOpen(true)} />

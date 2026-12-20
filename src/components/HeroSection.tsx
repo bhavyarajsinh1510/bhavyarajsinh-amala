@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { PROJECTS, SITE_CONFIG, TICKER_ITEMS } from "@/data/portfolio";
 import { useLenisScroll } from "@/components/SmoothScroll";
+import { FigmaCanvasReveal } from "@/components/FigmaCanvasReveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -30,35 +31,6 @@ export function HeroSection({
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-[28%] h-[460px] w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF2E1F]/22 blur-[120px]"
       />
-
-      {/* Subtle Multiplayer Figma Collaborator Cursors (Desktop) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 hidden lg:block">
-        <motion.div
-          animate={{ x: [0, 14, -6, 0], y: [0, -10, 8, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute left-[31%] top-[69%] flex items-center gap-1"
-        >
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-            <path d="M2 2L14 7L8 9L6 14L2 2Z" fill="#A855F7" stroke="#080707" strokeWidth="1" />
-          </svg>
-          <span className="rounded-[3px] bg-[#A855F7] px-1.5 py-0.5 font-mono-meta text-[9px] font-medium text-white">
-            Vikram
-          </span>
-        </motion.div>
-
-        <motion.div
-          animate={{ x: [0, -12, 8, 0], y: [0, 10, -8, 0] }}
-          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute right-[24%] top-[73%] flex items-center gap-1"
-        >
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-            <path d="M2 2L14 7L8 9L6 14L2 2Z" fill="#38BDF8" stroke="#080707" strokeWidth="1" />
-          </svg>
-          <span className="rounded-[3px] bg-[#38BDF8] px-1.5 py-0.5 font-mono-meta text-[9px] font-semibold text-[#080707]">
-            Priya
-          </span>
-        </motion.div>
-      </div>
 
       {/* Massive Backdrop Name Wordmark (replacing "PORTFOLIO" with Bhavyarajsinh's name!) */}
       <div
@@ -202,7 +174,16 @@ export function HeroSection({
           transition={{ duration: 0.65, delay: 0.2, ease: EASE }}
           className="order-3 space-y-3 lg:col-span-4"
         >
-          <div className="rounded-[12px] border border-white/10 bg-[#121010]/90 p-5">
+          <FigmaCanvasReveal
+            immediate={ready}
+            delay={0.1}
+            frameLabel="Status"
+            dims="384 × 148"
+            cursorName="Ananya"
+            cursorAction="updating"
+            cursorColor="#FACC15"
+          >
+            <div className="rounded-[12px] border border-white/10 bg-[#121010]/90 p-5">
             <div className="mb-2 flex items-center justify-between">
               <span className="font-mono-meta text-[10px] uppercase tracking-[0.16em] text-[#7D7772]">
                 CURRENTLY
@@ -218,11 +199,12 @@ export function HeroSection({
               </span>{" "}
               &amp; applied AI systems in India
             </h2>
-            <p className="mt-2 text-[12.5px] leading-[1.55] text-[#9C9691]">
-              Shipping cooperative marketplaces, voice-first verification,
-              accessible routing, and developer tools.
-            </p>
-          </div>
+              <p className="mt-2 text-[12.5px] leading-[1.55] text-[#9C9691]">
+                Shipping cooperative marketplaces, voice-first verification,
+                accessible routing, and developer tools.
+              </p>
+            </div>
+          </FigmaCanvasReveal>
 
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-[12px] border border-white/10 bg-[#121010]/90 p-4">
